@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KSS Gestão 360 — Design system</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="kss.css">
+  <style>
+    .page { max-width: 1080px; margin: 0 auto; padding: 48px 24px 80px; }
+    header.hero {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 32px;
+      align-items: end;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--kss-line);
+    }
+    header.hero img { width: 100%; height: auto; background: #fff; }
+    header.hero h1 { margin: 10px 0 0; font-size: 36px; }
+    header.hero p.lead { margin: 12px 0 0; max-width: 36rem; color: var(--kss-muted); }
+    .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 32px 0 8px; }
+    .rules h2 { margin: 8px 0 0; font-size: 18px; }
+    .rules p { margin: 8px 0 0; color: var(--kss-muted); font-size: 14px; }
+    section { margin-top: 56px; }
+    section > h2 { margin: 0 0 6px; font-size: 22px; letter-spacing: -0.03em; }
+    section > .intro { margin: 0 0 20px; color: var(--kss-muted); max-width: 40rem; }
+    .swatches { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 12px; }
+    .swatch { min-height: 132px; padding: 16px; border-radius: var(--kss-radius-lg); border: 1px solid var(--kss-line); display: flex; flex-direction: column; justify-content: space-between; }
+    .swatch strong { font-size: 15px; }
+    .swatch span { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; }
+    .swatch-ink { background: var(--kss-ink); color: #fff; border-color: var(--kss-ink); }
+    .swatch-green { background: var(--kss-green); color: #fff; border-color: var(--kss-green); }
+    .swatch-paper { background: var(--kss-paper); color: var(--kss-ink); }
+    .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+    .chip { background: var(--kss-paper); border: 1px solid var(--kss-line); border-radius: var(--kss-radius-md); padding: 12px; }
+    .chip i { display: block; height: 28px; border-radius: 4px; margin-bottom: 10px; }
+    .chip b { display: block; font-size: 13px; }
+    .chip small { color: var(--kss-muted); font-size: 12px; }
+    .type-sample { background: var(--kss-paper); border: 1px solid var(--kss-line); border-radius: var(--kss-radius-lg); padding: 24px; }
+    .type-sample + .type-sample { margin-top: 12px; }
+    .type-meta { display: flex; justify-content: space-between; gap: 16px; color: var(--kss-faint); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+    .display { margin: 10px 0 0; font-size: 32px; font-weight: 800; letter-spacing: -0.04em; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .panel { background: var(--kss-paper); border: 1px solid var(--kss-line); border-radius: var(--kss-radius-lg); padding: 20px; }
+    .panel h3 { margin: 0 0 14px; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--kss-muted); }
+    .stack { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .stack-col { display: grid; gap: 12px; }
+    table { width: 100%; border-collapse: collapse; background: var(--kss-paper); border: 1px solid var(--kss-line); border-radius: var(--kss-radius-lg); overflow: hidden; }
+    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--kss-line); font-size: 14px; }
+    th { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--kss-muted); background: #fafaf8; }
+    tr:last-child td { border-bottom: 0; }
+    .envio-head { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--kss-line); }
+    .envio-grid { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 14px; }
+    .envio-grid div { padding-right: 12px; }
+    .envio-grid p { margin: 0; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--kss-faint); }
+    .envio-grid li { margin-top: 6px; font-size: 13px; color: var(--kss-ink-soft); }
+    ul.plain { margin: 0; padding: 0; list-style: none; }
+    .dont { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .dont article { padding: 16px; border-radius: var(--kss-radius-md); border: 1px solid var(--kss-line); background: var(--kss-paper); }
+    .dont h3 { margin: 0 0 8px; font-size: 14px; }
+    .dont li { margin: 4px 0; color: var(--kss-ink-soft); font-size: 14px; }
+    @media (max-width: 800px) {
+      header.hero, .rules, .swatches, .row, .split, .envio-grid, .dont { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div>
+        <p class="kss-kicker">Identidade</p>
+        <h1 class="kss-title">KSS Gestão 360</h1>
+        <p class="lead">Visão completa. Gestão segura. O sistema visual usa a tinta do lettering e o verde do K. O verde marca ação e confirmação. O restante da tela fica quieto.</p>
+      </div>
+      <img src="logo.png" alt="Logotipo KSS Gestão 360">
+    </header>
+
+    <div class="rules">
+      <article>
+        <p class="kss-kicker">01</p>
+        <h2 class="kss-title">Um acento</h2>
+        <p>O verde #7C9E30 é o único acento de marca. Botão principal, estado ativo e rótulo de seção.</p>
+      </article>
+      <article>
+        <p class="kss-kicker">02</p>
+        <h2 class="kss-title">Tinta e papel</h2>
+        <p>Texto e estrutura em #0A0E16 sobre branco. Fundo da página em cinza-oliva bem claro, sem azul.</p>
+      </article>
+      <article>
+        <p class="kss-kicker">03</p>
+        <h2 class="kss-title">Geometria curta</h2>
+        <p>Cantos de 6, 10 e 14 px. Sem gradiente, sem sombra e sem botão totalmente redondo.</p>
+      </article>
+    </div>
+
+    <section>
+      <h2 class="kss-title">Cor</h2>
+      <p class="intro">Medidas no arquivo do logotipo. Tinta e verde são de marca. Aviso e erro são funcionais e ficam fora do verde.</p>
+      <div class="swatches">
+        <div class="swatch swatch-ink">
+          <strong>Tinta</strong>
+          <span>#0A0E16 · texto, títulos, ícones</span>
+        </div>
+        <div class="swatch swatch-green">
+          <strong>Verde KSS</strong>
+          <span>#7C9E30 · ação principal</span>
+        </div>
+        <div class="swatch swatch-paper">
+          <strong>Papel</strong>
+          <span>#FFFFFF · cartões e campos</span>
+        </div>
+      </div>
+      <div class="row">
+        <div class="chip"><i style="background:#6b8828"></i><b>Verde hover</b><small>#6B8828</small></div>
+        <div class="chip"><i style="background:#f3f6ea; border:1px solid #d5e2b0"></i><b>Verde suave</b><small>#F3F6EA</small></div>
+        <div class="chip"><i style="background:#f5f6f3; border:1px solid #e4e6ea"></i><b>Tela</b><small>#F5F6F3</small></div>
+        <div class="chip"><i style="background:#e4e6ea"></i><b>Linha</b><small>#E4E6EA</small></div>
+        <div class="chip"><i style="background:#5e6774"></i><b>Texto apoio</b><small>#5E6774</small></div>
+        <div class="chip"><i style="background:#8a5a12"></i><b>Aviso</b><small>#8A5A12</small></div>
+        <div class="chip"><i style="background:#8e2f2f"></i><b>Erro</b><small>#8E2F2F</small></div>
+        <div class="chip"><i style="background:#2c3442"></i><b>Tinta suave</b><small>#2C3442</small></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="kss-title">Tipo</h2>
+      <p class="intro">Manrope, geométrica e próxima do lettering. Rótulos em caixa alta com espaçamento largo, como o slogan.</p>
+      <div class="type-sample">
+        <div class="type-meta"><span>Título</span><span>32 / 800</span></div>
+        <p class="display">Visão completa da carteira</p>
+      </div>
+      <div class="type-sample">
+        <div class="type-meta"><span>Seção</span><span>22 / 700</span></div>
+        <p class="kss-title" style="font-size:22px; margin-top:8px">Importar planilha</p>
+      </div>
+      <div class="type-sample">
+        <div class="type-meta"><span>Rótulo</span><span>11 / 700 · tracking 0.16em</span></div>
+        <p class="kss-kicker" style="margin-top:10px">Gestão segura</p>
+      </div>
+      <div class="type-sample">
+        <div class="type-meta"><span>Corpo</span><span>15 / 500</span></div>
+        <p class="kss-muted" style="margin:10px 0 0">O arquivo grava o mês de BI, os lançamentos de garantias e os contratos sem aceitação.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="kss-title">Componentes</h2>
+      <p class="intro">Classes em <code>kss.css</code>. Um botão verde por bloco. O restante é contorno.</p>
+      <div class="split">
+        <div class="panel">
+          <h3>Ações</h3>
+          <div class="stack">
+            <button class="kss-btn kss-btn-primary" type="button">Importar</button>
+            <button class="kss-btn kss-btn-secondary" type="button">Baixar modelo</button>
+            <button class="kss-btn kss-btn-danger" type="button">Reverter</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Estados</h3>
+          <div class="stack">
+            <span class="kss-badge kss-badge-active">Ativo</span>
+            <span class="kss-badge kss-badge-reverted">Revertido</span>
+          </div>
+          <div class="stack-col" style="margin-top:14px">
+            <div class="kss-alert kss-alert-ok">Importação concluída: 1 mês de BI, 2 lançamentos.</div>
+            <div class="kss-alert kss-alert-danger">Não foi possível importar a planilha.</div>
+          </div>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:16px">
+        <h3>Campo</h3>
+        <label class="kss-field">Arquivo .xlsx
+          <input class="kss-input" type="text" value="KSS360_Relatorio_Mensal.xlsx" readonly>
+        </label>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="kss-title">Lista de envios</h2>
+      <p class="intro">O histórico usa o mesmo cartão: status uma vez no cabeçalho, conteúdo separado por tipo.</p>
+      <article class="kss-card" style="padding:20px">
+        <div class="envio-head">
+          <div>
+            <div class="stack">
+              <strong>KSS360_TESTE_DEMO.xlsx</strong>
+              <span class="kss-badge kss-badge-reverted">Revertido</span>
+            </div>
+            <p class="kss-muted" style="margin:6px 0 0; font-size:12px">Enviado em 24/09/2026 02:33 · Revertido em 24/09/2026 02:33</p>
+          </div>
+        </div>
+        <div class="envio-grid">
+          <div>
+            <p>BI</p>
+            <ul class="plain"><li>Demo · 2026-09 · 1000 imóveis</li></ul>
+          </div>
+          <div>
+            <p>Garantias</p>
+            <ul class="plain">
+              <li>Marina Costa · 40 cotações</li>
+              <li>Paulo Nunes · 25 cotações</li>
+            </ul>
+          </div>
+          <div>
+            <p>Sem aceitação</p>
+            <ul class="plain">
+              <li>KSI-1001 · Ana Ribeiro</li>
+              <li>KSI-1002 · Mercado Boa Vista</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section>
+      <h2 class="kss-title">Tabela</h2>
+      <p class="intro">Listas administrativas usam tabela, não uma grade de cartões iguais.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Imobiliária</th>
+            <th>Mês</th>
+            <th>Imóveis</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Demo</td>
+            <td>2026-09</td>
+            <td>1.000</td>
+            <td><span class="kss-badge kss-badge-active">Ativo</span></td>
+          </tr>
+          <tr>
+            <td>Demo</td>
+            <td>2026-08</td>
+            <td>980</td>
+            <td><span class="kss-badge kss-badge-reverted">Revertido</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 class="kss-title">Uso</h2>
+      <div class="dont">
+        <article>
+          <h3>Fazer</h3>
+          <ul>
+            <li>Um botão verde por área.</li>
+            <li>Rótulos curtos em caixa alta.</li>
+            <li>Status Ativo em verde suave, Revertido em âmbar.</li>
+            <li>Agrupar menu em Prioridade, Recursos e Administração.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Evitar</h3>
+          <ul>
+            <li>Azul como cor principal da marca.</li>
+            <li>Verde limão do Tailwind no lugar de #7C9E30.</li>
+            <li>Sombra, gradiente e cartão colorido para cada módulo.</li>
+            <li>Repetir “revertido” em cada linha da lista.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

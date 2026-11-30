@@ -1,0 +1,110 @@
+Atualização: reunião VGT, B.I. e logos
+Data: 2026-10-15
+Destino: produção https://imobiliaria.ksssolucoes.com.br
+Banco: launs_apolice
+
+================================================================================
+RESUMO
+================================================================================
+1. Tela inicial com logos KSS Indicadores, Certificados e Assist 360.
+2. Menu e página do B.I. passam a se chamar KSS Indicadores. Modo escuro desligado.
+3. Comissão do valor potencial e comissão do repasse são percentuais separados.
+4. Gráfico de seguro incêndio inclui isenção especial. KSS e provisório em destaque.
+5. Sem aceitação separado em tipo e notificação.
+6. Funil de garantias continua no B.I. A página isolada de Garantias fica
+   como em desenvolvimento.
+7. A planilha editada (M.O. Assist360, Sem notificação KSS, Periodo,
+   cotações individuais, títulos quitados) é lida sem mudar os cabeçalhos.
+
+A planilha .xlsm não entra neste pacote. Ela continua no computador que envia.
+
+================================================================================
+ARQUIVOS NESTE PACOTE
+================================================================================
+
+Raiz:
+  index.php
+
+app/Controllers/:
+  AdminPlanilhaController.php
+
+app/Models/:
+  KpiModel.php
+  PlanilhaImportacaoModel.php
+  SinistroModel.php
+
+app/Services/:
+  KpiService.php
+  PlanilhaKssParser.php
+  PlanilhaKssImportService.php
+  CotacaoRegra.php
+
+app/Views/layouts/:
+  app.php
+
+app/Views/auth/:
+  login.php
+  forgot-password.php
+  reset-password.php
+
+app/Views/dashboard/:
+  index.php
+  bi.php
+  garantias.php
+  partials/kpi-report.php
+  partials/garantias-em-desenvolvimento.php
+
+app/Views/admin/kpis/:
+  importar.php
+
+assets/img/:
+  kss-indicadores.png
+  assist360-kss.png
+  certificados-kss.png
+
+database/migrations/:
+  add_planilha_sinistros.sql
+
+================================================================================
+INSTALAÇÃO NO SERVIDOR (ORDEM)
+================================================================================
+
+1. BACKUP dos arquivos atuais e do .env.
+
+2. Copiar os arquivos deste pacote para a raiz do site, mantendo as pastas.
+   Sobrescrever os arquivos existentes.
+
+   Não copiar o .env da máquina local por cima do .env de produção.
+
+3. As três imagens em assets/img/ precisam ir junto. Sem elas as logos
+   da tela inicial e do B.I. não aparecem.
+
+4. No .env de produção, a linha PLANILHA_IMPORT_TOKEN tem que ser igual
+   ao token da aba Envio, célula B2. Se a linha não existir, crie.
+   Com o token vazio, a rota responde que a importação automática está desativada.
+
+5. BANCO — opcional. Pode pular e deixar a primeira importação criar as colunas.
+   Se for rodar no phpMyAdmin, use database/migrations/add_planilha_sinistros.sql.
+   Erro de coluna duplicada: ignore.
+   A segunda linha só vale se a tabela portal_planilha_importacoes já existir.
+
+================================================================================
+COMO CONFERIR
+================================================================================
+
+- Tela inicial: três logos (Indicadores, Certificados, Assist 360). Sem ícone de pizza no B.I.
+- /dashboard/bi: logo KSS Indicadores no topo. Fatura e seguro em blocos separados.
+- Comissão do potencial não move o repasse da fatura atual.
+- Gráfico de incêndio com isenção especial.
+- Sem aceitação em dois recortes (tipo e notificação).
+- Enviar a planilha: mensagem "Planilha enviada para o banco".
+
+================================================================================
+TESTES
+================================================================================
+
+[ ] Logos da inicial e do B.I. aparecem
+[ ] Modo escuro não volta
+[ ] Simulação: valor imóveis ADM acompanha a quantidade
+[ ] Simulação: repasse imobiliária não muda com o potencial
+[ ] POST /api/planilha com token e planilha responde "ok": true

@@ -1,0 +1,202 @@
+/**
+ * KSS Gestão 360 — design system
+ * Cores medidas no logotipo: tinta #0A0E16, verde #7C9E30.
+ * O verde aparece só no que pede ação ou confirmação.
+ * A estrutura da tela fica em tinta, branco e linha.
+ */
+
+:root {
+  --kss-ink: #0a0e16;
+  --kss-ink-soft: #2c3442;
+  --kss-muted: #5e6774;
+  --kss-faint: #8b939e;
+  --kss-line: #e4e6ea;
+  --kss-line-strong: #cfd3d8;
+  --kss-paper: #ffffff;
+  --kss-canvas: #f5f6f3;
+  --kss-green: #7c9e30;
+  --kss-green-hover: #6b8828;
+  --kss-green-press: #58701f;
+  --kss-green-soft: #f3f6ea;
+  --kss-green-line: #d5e2b0;
+  --kss-danger: #8e2f2f;
+  --kss-danger-soft: #f8eeee;
+  --kss-danger-line: #e7cfcf;
+  --kss-warning: #8a5a12;
+  --kss-warning-soft: #f8f3e8;
+  --kss-warning-line: #e6d7b8;
+  --kss-font: "Manrope", "Segoe UI", sans-serif;
+  --kss-radius-sm: 6px;
+  --kss-radius-md: 10px;
+  --kss-radius-lg: 14px;
+  --kss-space-1: 4px;
+  --kss-space-2: 8px;
+  --kss-space-3: 12px;
+  --kss-space-4: 16px;
+  --kss-space-5: 24px;
+  --kss-space-6: 32px;
+  --kss-space-7: 48px;
+  --kss-space-8: 64px;
+  --kss-shadow: none;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--kss-canvas);
+  color: var(--kss-ink);
+  font-family: var(--kss-font);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.kss-kicker {
+  margin: 0;
+  color: var(--kss-green);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.kss-title {
+  margin: 0;
+  color: var(--kss-ink);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.kss-muted {
+  color: var(--kss-muted);
+}
+
+.kss-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: var(--kss-radius-md);
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.kss-btn-primary {
+  background: var(--kss-green);
+  color: #fff;
+}
+
+.kss-btn-primary:hover {
+  background: var(--kss-green-hover);
+}
+
+.kss-btn-primary:active {
+  background: var(--kss-green-press);
+}
+
+.kss-btn-secondary {
+  background: var(--kss-paper);
+  color: var(--kss-ink);
+  border-color: var(--kss-line-strong);
+}
+
+.kss-btn-secondary:hover {
+  background: var(--kss-canvas);
+}
+
+.kss-btn-danger {
+  background: var(--kss-paper);
+  color: var(--kss-danger);
+  border-color: var(--kss-danger-line);
+}
+
+.kss-btn-danger:hover {
+  background: var(--kss-danger-soft);
+}
+
+.kss-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--kss-ink-soft);
+}
+
+.kss-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--kss-line-strong);
+  border-radius: var(--kss-radius-md);
+  background: var(--kss-paper);
+  color: var(--kss-ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.kss-input:focus {
+  outline: 2px solid var(--kss-green);
+  outline-offset: 1px;
+  border-color: var(--kss-green);
+}
+
+.kss-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.kss-badge-active {
+  background: var(--kss-green-soft);
+  color: var(--kss-green-press);
+}
+
+.kss-badge-reverted {
+  background: var(--kss-warning-soft);
+  color: var(--kss-warning);
+}
+
+.kss-card {
+  background: var(--kss-paper);
+  border: 1px solid var(--kss-line);
+  border-radius: var(--kss-radius-lg);
+}
+
+.kss-alert {
+  padding: 12px 14px;
+  border-radius: var(--kss-radius-md);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.kss-alert-ok {
+  background: var(--kss-green-soft);
+  color: var(--kss-green-press);
+  border: 1px solid var(--kss-green-line);
+}
+
+.kss-alert-danger {
+  background: var(--kss-danger-soft);
+  color: var(--kss-danger);
+  border: 1px solid var(--kss-danger-line);
+}

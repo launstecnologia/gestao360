@@ -1,0 +1,23 @@
+# Segredos e configuracao local (o .env.example fica versionado)
+.env
+.env.*
+!.env.example
+
+# Dados de clientes e uploads em runtime (as pastas ficam via .gitkeep)
+storage/comunicacoes/*
+storage/sinistros/*
+storage/midia/
+storage/logs/*
+!storage/*/.gitkeep
+
+# Dependencias e arquivos gerados
+vendor/
+*.zip
+
+# Lixo de sistema e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+.idea/
+.vscode/
