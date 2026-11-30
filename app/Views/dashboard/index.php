@@ -9,17 +9,7 @@ ob_start();
 </div>
 
 <p class="mb-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Acesso prioritário</p>
-<div class="grid gap-5 lg:grid-cols-3">
-    <a href="/dashboard/bi" class="group relative overflow-hidden rounded-2xl border border-blue-100 bg-white p-5 sm:p-7 shadow-md hover:shadow-lg transition">
-        <span class="absolute left-0 top-0 h-full w-1.5 bg-blue-600"></span>
-        <div class="flex items-start justify-between gap-3">
-            <img src="/assets/img/kss-indicadores.png?v=20261015" alt="KSS Indicadores" class="h-10 sm:h-12 w-auto max-w-[70%] sm:max-w-[240px] object-contain">
-            <i class="fas fa-arrow-right text-blue-200 group-hover:text-blue-600 group-hover:translate-x-1 transition"></i>
-        </div>
-        <h4 class="mt-4 sm:mt-5 text-xl sm:text-2xl font-semibold text-gray-900">KSS Indicadores</h4>
-        <p class="mt-2 text-sm text-gray-500">B.I. da carteira, proteção e valor entregue pela KSS.</p>
-    </a>
-
+<div class="grid gap-5 lg:grid-cols-2">
     <a href="/sso/start?target=certificado" class="group relative overflow-hidden rounded-2xl border border-emerald-100 bg-white p-5 sm:p-7 shadow-md hover:shadow-lg transition">
         <span class="absolute left-0 top-0 h-full w-1.5 bg-emerald-500"></span>
         <div class="flex items-start justify-between gap-3">
@@ -47,49 +37,6 @@ ob_start();
             </button>
         <?php endif; ?>
     </div>
-</div>
-
-<p class="mt-10 mb-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Demais recursos</p>
-<div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-    <a href="/dashboard/sinistros" class="group rounded-xl border border-slate-100 bg-slate-50/70 p-5 hover:bg-white hover:shadow-sm transition">
-        <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-rose-50 text-rose-600">
-            <i class="fas fa-file-circle-exclamation"></i>
-        </span>
-        <h4 class="mt-3 text-base font-semibold text-gray-800">Sinistros</h4>
-        <p class="mt-1 text-xs text-gray-500">Incêndio, garantias e capitalização.</p>
-    </a>
-
-    <a href="/dashboard/comunicacoes" class="group rounded-xl border border-slate-100 bg-slate-50/70 p-5 hover:bg-white hover:shadow-sm transition">
-        <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
-            <i class="fas fa-bullhorn"></i>
-        </span>
-        <h4 class="mt-3 text-base font-semibold text-gray-800">Comunicados</h4>
-        <p class="mt-1 text-xs text-gray-500">Textos e documentos para enviar aos inquilinos.</p>
-    </a>
-
-    <a href="/dashboard/solucoes" class="group rounded-xl border border-slate-100 bg-slate-50/70 p-5 hover:bg-white hover:shadow-sm transition">
-        <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-sky-50 text-sky-600">
-            <i class="fas fa-box-open"></i>
-        </span>
-        <h4 class="mt-3 text-base font-semibold text-gray-800">Soluções e Benefícios</h4>
-        <p class="mt-1 text-xs text-gray-500">Produtos para oferecer à carteira das imobiliárias.</p>
-    </a>
-
-    <a href="/dashboard/beneficios" class="group rounded-xl border border-slate-100 bg-slate-50/70 p-5 hover:bg-white hover:shadow-sm transition">
-        <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-violet-50 text-violet-600">
-            <i class="fas fa-gift"></i>
-        </span>
-        <h4 class="mt-3 text-base font-semibold text-gray-800">Cashback</h4>
-        <p class="mt-1 text-xs text-gray-500">Repasses, descontos e diferenciais exclusivos da KSS.</p>
-    </a>
-
-    <a href="/dashboard/garantias" class="group rounded-xl border border-slate-100 bg-slate-50/70 p-5 hover:bg-white hover:shadow-sm transition">
-        <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
-            <i class="fas fa-file-signature"></i>
-        </span>
-        <h4 class="mt-3 text-base font-semibold text-gray-800">Garantias</h4>
-        <p class="mt-1 text-xs text-gray-500">Em desenvolvimento.</p>
-    </a>
 </div>
 
 <?php if (!empty($user['is_admin'])): ?>

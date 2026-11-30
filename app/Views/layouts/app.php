@@ -68,11 +68,6 @@ $navCls = static function (bool $active) use ($navBase, $navActive): string {
                     <h3 class="px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Prioridade</h3>
                 </div>
 
-                <a href="/dashboard/bi" class="<?= $navCls($currentPage === 'relatorios') ?>">
-                    <i class="fas fa-chart-pie mr-3 w-5 text-center"></i>
-                    B.I.
-                </a>
-
                 <a href="/sso/start?target=certificado" class="<?= $navCls(false) ?>">
                     <i class="fas fa-file-shield mr-3 w-5 text-center"></i>
                     <span class="flex-1">Certificados</span>
@@ -83,35 +78,6 @@ $navCls = static function (bool $active) use ($navBase, $navActive): string {
                     <i class="fas fa-headset mr-3 w-5 text-center"></i>
                     <span class="flex-1">Assist 360</span>
                     <i class="fas fa-arrow-up-right-from-square text-xs text-gray-300"></i>
-                </a>
-
-                <div class="pt-4">
-                    <h3 class="px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Recursos</h3>
-                </div>
-
-                <a href="/dashboard/sinistros" class="<?= $navCls($currentPage === 'sinistros') ?>">
-                    <i class="fas fa-file-circle-exclamation mr-3 w-5 text-center"></i>
-                    Sinistros
-                </a>
-
-                <a href="/dashboard/comunicacoes" class="<?= $navCls($currentPage === 'comunicacoes') ?>">
-                    <i class="fas fa-bullhorn mr-3 w-5 text-center"></i>
-                    Comunicados
-                </a>
-
-                <a href="/dashboard/solucoes" class="<?= $navCls($currentPage === 'solucoes') ?>">
-                    <i class="fas fa-box-open mr-3 w-5 text-center"></i>
-                    Soluções e Benefícios
-                </a>
-
-                <a href="/dashboard/beneficios" class="<?= $navCls($currentPage === 'beneficios') ?>">
-                    <i class="fas fa-gift mr-3 w-5 text-center"></i>
-                    Cashback
-                </a>
-
-                <a href="/dashboard/garantias" class="<?= $navCls($currentPage === 'garantias') ?>">
-                    <i class="fas fa-file-signature mr-3 w-5 text-center"></i>
-                    Garantias
                 </a>
 
                 <?php if ($isAdmin): ?>
