@@ -24,6 +24,14 @@ $campos = [
 // Colunas resumidas da tabela (o resto aparece no modal).
 $colunasResumo = ['responsible' => 'Responsável', 'rent' => 'Aluguel', 'invoice' => 'Fatura', 'rate' => 'Taxa proposta'];
 
+// QR code do link, gerado no navegador (o endereço com o token não sai para nenhum serviço externo).
+$celulaQr = static function (string $id, string $url, string $nome): string {
+    return '<div class="flex items-center gap-3">'
+        . '<div class="js-qr bg-white p-1 border border-stone-200 rounded-md" data-qr-url="' . e($url) . '" data-qr-id="' . e($id) . '"></div>'
+        . '<button type="button" class="js-qr-baixar text-xs font-semibold text-lime-700 hover:underline" data-nome="' . e($nome) . '" data-url="' . e($url) . '">Baixar PNG</button>'
+        . '</div>';
+};
+
 ob_start();
 ?>
 <div class="space-y-6">
@@ -57,6 +65,7 @@ ob_start();
                     <tr>
                         <th class="text-left px-4 py-3">Nome</th>
                         <th class="text-left px-4 py-3">Link</th>
+                        <th class="text-left px-4 py-3">QR code</th>
                         <th class="text-left px-4 py-3">Simulações</th>
                         <th class="text-left px-4 py-3">Situação</th>
                         <th class="text-right px-4 py-3">Ações</th>
@@ -67,6 +76,7 @@ ob_start();
                         <tr>
                             <td class="px-4 py-3 font-semibold text-stone-800">Link geral (.env)</td>
                             <td class="px-4 py-3"><input readonly value="<?= e($urlDoLink($geralToken)) ?>" onclick="this.select()" class="<?= $input ?> font-mono text-xs"></td>
+                            <td class="px-4 py-3"><?= $celulaQr('qr-geral', $urlDoLink($geralToken), 'link-geral') ?></td>
                             <td class="px-4 py-3 text-stone-700">—</td>
                             <td class="px-4 py-3 text-stone-600">Ativo</td>
                             <td class="px-4 py-3 text-right"><a href="/admin/calculadora/registros?link=0" class="font-semibold text-lime-700 hover:underline">Ver registros</a></td>
@@ -76,6 +86,7 @@ ob_start();
                         <tr>
                             <td class="px-4 py-3 font-semibold text-stone-800"><?= e((string) $l['nome']) ?></td>
                             <td class="px-4 py-3"><input readonly value="<?= e($urlDoLink((string) $l['token'])) ?>" onclick="this.select()" class="<?= $input ?> font-mono text-xs"></td>
+                            <td class="px-4 py-3"><?= $celulaQr('qr-' . (int) $l['id'], $urlDoLink((string) $l['token']), (string) $l['nome']) ?></td>
                             <td class="px-4 py-3 text-stone-700"><?= (int) $l['registros'] ?></td>
                             <td class="px-4 py-3">
                                 <?php if ((int) $l['ativo'] === 1): ?>
@@ -98,7 +109,7 @@ ob_start();
                         </tr>
                     <?php endforeach; ?>
                     <?php if ($geralToken === '' && $links === []): ?>
-                        <tr><td colspan="5" class="px-4 py-6 text-center text-stone-500">Nenhum link criado ainda.</td></tr>
+                        <tr><td colspan="6" class="px-4 py-6 text-center text-stone-500">Nenhum link criado ainda.</td></tr>
                     <?php endif; ?>
                 </tbody>
             </table>
@@ -206,4 +217,47 @@ ob_start();
 </div>
 <?php
 $content = ob_get_clean();
+$content .= <<<'HTML'
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function () {
+    if (typeof QRCode === 'undefined') return;
+
+    document.querySelectorAll('.js-qr').forEach(function (box) {
+        new QRCode(box, {
+            text: box.getAttribute('data-qr-url'),
+            width: 96,
+            height: 96,
+            correctLevel: QRCode.CorrectLevel.M
+        });
+    });
+
+    // Download em alta resolução (600 px), bom para colar no slide.
+    document.querySelectorAll('.js-qr-baixar').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var tmp = document.createElement('div');
+            tmp.style.display = 'none';
+            document.body.appendChild(tmp);
+            new QRCode(tmp, {
+                text: btn.getAttribute('data-url'),
+                width: 600,
+                height: 600,
+                correctLevel: QRCode.CorrectLevel.H
+            });
+            var canvas = tmp.querySelector('canvas');
+            if (canvas) {
+                var a = document.createElement('a');
+                var nome = String(btn.getAttribute('data-nome') || 'link').replace(/[^A-Za-z0-9_-]+/g, '-');
+                a.href = canvas.toDataURL('image/png');
+                a.download = 'qrcode-' + nome + '.png';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+            }
+            tmp.remove();
+        });
+    });
+})();
+</script>
+HTML;
 require __DIR__ . '/../../layouts/app.php';
