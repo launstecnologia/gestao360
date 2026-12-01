@@ -669,6 +669,7 @@ ob_start();
     }
     // Só o acesso por link público (sem login) envia as simulações ao servidor.
     var PUBLIC_TOKEN = <?= json_encode((string) ($publicoToken ?? ''), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+    var propostaPendente = null;
     var HIST_KEY = 'kss360.history.v1';
     var HIST_MAP = {
         agency: 'calc-agency', responsible: 'calc-responsible', phone: 'calc-phone', email: 'calc-email',
@@ -725,12 +726,16 @@ ob_start();
         }
     }
     function enviarRegistroServidor(registro) {
+        // A proposta pendente vai só nesta requisição; depois é descartada.
+        var proposta = propostaPendente;
+        propostaPendente = null;
         if (!PUBLIC_TOKEN) return;
         var corpo = {
             token: PUBLIC_TOKEN,
             sim_uuid: String(registro.id).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64),
             payload: { number: registro.number, date: registro.date, updated: registro.updated, fields: registro.fields }
         };
+        if (proposta) corpo.proposta_html = proposta;
         fetch('/calculadora/registrar', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -924,8 +929,12 @@ ob_start();
             + precos;
         var css = '@page{size:A4 portrait;margin:12mm}*{box-sizing:border-box}body{margin:0;font:11px Arial,sans-serif;color:#20332a;background:#fff}section{break-after:page;min-height:268mm;display:flex;flex-direction:column}section:last-child{break-after:auto}header{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #92bd35;padding-bottom:8px;margin-bottom:12px;font-size:10px;font-weight:bold;text-align:right}header img{width:165px;height:48px;object-fit:contain}header small{font-weight:normal}h1{font-size:22px;color:#174b34;margin:4px 0 10px}h2{font-size:13px;color:#174b34;margin:12px 0 6px}h3{font-size:13px;color:#174b34;margin:12px 0 6px}p{line-height:1.4;margin:4px 0 8px}.eyebrow{font-size:9px;letter-spacing:1.4px;color:#537e31;font-weight:bold}.identity{background:#edf4e9;padding:8px 10px;line-height:1.45;font-size:10px}table{border-collapse:collapse;width:100%;font-size:9px;table-layout:fixed;margin:0 0 8px}th,td{border:1px solid #d9e2d8;padding:5px 4px;text-align:center;vertical-align:middle;overflow-wrap:anywhere}thead th{background:#286343;color:#fff}tbody th{background:#f1f5ef}tbody tr:nth-child(even) td{background:#f6f8f5}td.adjusted,tr.is-hl th,tr.is-hl td{font-weight:bold;color:#235c36}table img{width:100%;max-width:150px;height:32px;object-fit:contain;object-position:center}tr{break-inside:avoid}.kss-seguros{display:grid;grid-template-columns:1fr 1fr;gap:3px;text-align:left}.kss-assist{text-align:left;font-size:8px;line-height:1.3}aside{font-size:9px;line-height:1.45;margin-top:16px;margin-bottom:12px;padding:10px 12px;background:#f2f6ef;border-top:2px solid #92bd35;color:#526359}aside b{font-size:10px;color:#174b34}footer{margin-top:auto;padding-top:8px;border-top:1px solid #92bd35;font-size:8px;color:#526359;line-height:1.4}.assist{width:100%;max-height:225mm;object-fit:contain}.small{font-size:8px}li{margin-bottom:4px}ul{padding-left:18px;text-align:left}@media screen{body{background:#e8ede8}section{background:#fff;width:210mm;min-height:297mm;margin:12px auto;padding:12mm;box-shadow:0 8px 24px #0002}}@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}';
         janela.document.open();
-        janela.document.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Proposta KSS 360 - ' + agencia + '</title><style>' + css + '</style></head><body>' + corpo + '</body></html>');
+        var documento = '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Proposta KSS 360 - ' + agencia + '</title><style>' + css + '</style></head><body>' + corpo + '</body></html>';
+        janela.document.write(documento);
         janela.document.close();
+        // Envia a simulação e a proposta ao servidor (só no acesso por link público).
+        propostaPendente = documento;
+        if (!salvarHistorico(true)) propostaPendente = null;
         janela.focus();
         var imagens = Array.prototype.slice.call(janela.document.images);
         Promise.all(imagens.map(function (img) {

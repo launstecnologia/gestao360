@@ -85,6 +85,7 @@ $router->get('/simular', [AdminKpiController::class, 'calculadoraIntro']);
 $router->get('/calculadora/publica', [CalculadoraController::class, 'publica']);
 $router->post('/calculadora/registrar', [CalculadoraController::class, 'registrar']);
 $router->get('/admin/calculadora/registros', [CalculadoraController::class, 'registros']);
+$router->get('/admin/calculadora/proposta', [CalculadoraController::class, 'proposta']);
 $router->post('/admin/calculadora/links/criar', [CalculadoraController::class, 'criarLink']);
 $router->post('/admin/calculadora/links/ativo', [CalculadoraController::class, 'alternarLink']);
 $router->get('/admin/enquadramento', [AdminKpiController::class, 'enquadramento']);

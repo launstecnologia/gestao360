@@ -65,12 +65,31 @@ final class CalculadoraModel
     public function listarRegistros(int $linkId, int $limite = 300): array
     {
         $stmt = Database::connection()->prepare(
-            'SELECT id, sim_uuid, imobiliaria, payload, ip, criado_em, atualizado_em
+            'SELECT id, sim_uuid, imobiliaria, payload, ip, criado_em, atualizado_em,
+                    (SELECT COUNT(*) FROM calculadora_propostas p WHERE p.registro_id = calculadora_registros.id) AS tem_proposta
              FROM calculadora_registros WHERE link_id = ? ORDER BY atualizado_em DESC LIMIT ?'
         );
         $stmt->bindValue(1, $linkId, PDO::PARAM_INT);
         $stmt->bindValue(2, $limite, PDO::PARAM_INT);
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+    }
+
+    /** Guarda a proposta HTML da simulação (cria ou substitui). Só atua se o registro existir. */
+    public function salvarProposta(int $linkId, string $simUuid, string $html): void
+    {
+        $sql = 'INSERT INTO calculadora_propostas (registro_id, html, criado_em, atualizado_em)
+                SELECT id, ?, NOW(), NOW() FROM calculadora_registros WHERE link_id = ? AND sim_uuid = ?
+                ON DUPLICATE KEY UPDATE html = VALUES(html), atualizado_em = NOW()';
+        $stmt = Database::connection()->prepare($sql);
+        $stmt->execute([$html, $linkId, $simUuid]);
+    }
+
+    public function buscarProposta(int $registroId): ?string
+    {
+        $stmt = Database::connection()->prepare('SELECT html FROM calculadora_propostas WHERE registro_id = ? LIMIT 1');
+        $stmt->execute([$registroId]);
+        $html = $stmt->fetchColumn();
+        return is_string($html) ? $html : null;
     }
 }

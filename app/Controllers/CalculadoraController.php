@@ -14,7 +14,8 @@ use Throwable;
  */
 final class CalculadoraController extends Controller
 {
-    private const MAX_BYTES_REGISTRO = 65536;
+    private const MAX_BYTES_REGISTRO = 1100000;
+    private const MAX_BYTES_PROPOSTA = 1000000;
 
     public function __construct(
         private readonly AuthService $authService = new AuthService(),
@@ -88,6 +89,13 @@ final class CalculadoraController extends Controller
             return;
         }
 
+        // Proposta gerada ("Gerar proposta"), enviada junto com a simulação.
+        $proposta = $body['proposta_html'] ?? null;
+        if ($proposta !== null && (!is_string($proposta) || strlen($proposta) > self::MAX_BYTES_PROPOSTA)) {
+            $this->json(413, ['ok' => false, 'erro' => 'Proposta inválida ou grande demais.']);
+            return;
+        }
+
         try {
             $this->model->salvarRegistro(
                 (int) $link['id'],
@@ -97,6 +105,9 @@ final class CalculadoraController extends Controller
                 $this->ip(),
                 $_SERVER['HTTP_USER_AGENT'] ?? null,
             );
+            if (is_string($proposta) && $proposta !== '') {
+                $this->model->salvarProposta((int) $link['id'], $simUuid, $proposta);
+            }
         } catch (Throwable $exception) {
             app_log('calculadora.registrar_failed', ['error' => $exception->getMessage()]);
             $this->json(500, ['ok' => false, 'erro' => 'Não foi possível gravar agora.']);
@@ -104,6 +115,31 @@ final class CalculadoraController extends Controller
         }
 
         $this->json(200, ['ok' => true]);
+    }
+
+    /** GET /admin/calculadora/proposta?id=N — abre a proposta guardada, sem executar scripts. */
+    public function proposta(): void
+    {
+        $this->ensureAdmin();
+
+        $html = null;
+        try {
+            $html = $this->model->buscarProposta((int) ($_GET['id'] ?? 0));
+        } catch (Throwable $exception) {
+            app_log('calculadora.proposta_failed', ['error' => $exception->getMessage()]);
+        }
+
+        if ($html === null) {
+            http_response_code(404);
+            echo 'Proposta não encontrada.';
+            return;
+        }
+
+        header('Content-Type: text/html; charset=utf-8');
+        header('Content-Security-Policy: sandbox');
+        header('X-Content-Type-Options: nosniff');
+        header('Cache-Control: no-store');
+        echo $html;
     }
 
     /** GET /admin/calculadora/registros — links e simulações recebidas. */

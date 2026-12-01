@@ -23,3 +23,11 @@ CREATE TABLE IF NOT EXISTS calculadora_registros (
     UNIQUE KEY uq_calculadora_registros_sim (link_id, sim_uuid),
     KEY idx_calculadora_registros_link (link_id, atualizado_em)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Proposta gerada ("Gerar proposta") guardada como HTML, uma por simulação.
+CREATE TABLE IF NOT EXISTS calculadora_propostas (
+    registro_id BIGINT UNSIGNED NOT NULL PRIMARY KEY,
+    html MEDIUMTEXT NOT NULL,
+    criado_em DATETIME NOT NULL,
+    atualizado_em DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

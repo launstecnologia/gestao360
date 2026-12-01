@@ -155,6 +155,11 @@ ob_start();
                                     <td class="px-4 py-3 text-stone-500"><?= e((string) ($r['ip'] ?? '—')) ?></td>
                                     <td class="px-4 py-3 text-right whitespace-nowrap">
                                         <button type="button" onclick="document.getElementById('<?= e($dialogId) ?>').showModal()" class="font-semibold text-lime-700 hover:underline">Ver tudo</button>
+                                        <?php if ((int) ($r['tem_proposta'] ?? 0) > 0): ?>
+                                            <a href="/admin/calculadora/proposta?id=<?= (int) $r['id'] ?>" target="_blank" rel="noopener" class="ml-3 font-semibold text-lime-700 hover:underline">Ver proposta</a>
+                                        <?php else: ?>
+                                            <span class="ml-3 text-stone-400">Sem proposta</span>
+                                        <?php endif; ?>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
