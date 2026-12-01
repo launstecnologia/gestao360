@@ -667,6 +667,8 @@ ob_start();
         if (minimoSalvo) minimoSalvo.value = '1.630,00';
         if (dados.step != null) calcStep = Number(dados.step) || 0;
     }
+    // Só o acesso por link público (sem login) envia as simulações ao servidor.
+    var PUBLIC_TOKEN = <?= json_encode((string) ($publicoToken ?? ''), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
     var HIST_KEY = 'kss360.history.v1';
     var HIST_MAP = {
         agency: 'calc-agency', responsible: 'calc-responsible', phone: 'calc-phone', email: 'calc-email',
@@ -714,12 +716,30 @@ ob_start();
             atual.fields = fields;
             atual.updated = new Date().toISOString();
             localStorage.setItem(HIST_KEY, JSON.stringify(records));
+            enviarRegistroServidor(atual);
             if (!silent) window.alert('Simulação salva no histórico deste navegador.');
             return true;
         } catch (e) {
             window.alert('Não foi possível salvar no navegador.');
             return false;
         }
+    }
+    function enviarRegistroServidor(registro) {
+        if (!PUBLIC_TOKEN) return;
+        var corpo = {
+            token: PUBLIC_TOKEN,
+            sim_uuid: String(registro.id).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64),
+            payload: { number: registro.number, date: registro.date, updated: registro.updated, fields: registro.fields }
+        };
+        fetch('/calculadora/registrar', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(corpo)
+        }).then(function (resp) {
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        }).catch(function () {
+            window.alert('A simulação ficou salva só neste navegador: não foi possível enviar ao servidor. Tente de novo com conexão.');
+        });
     }
     function carregarHistorico(registro) {
         var fields = registro && registro.fields ? registro.fields : {};
@@ -1156,4 +1176,9 @@ function digital(kind){alert('Na janela do documento, clique em Imprimir / salva
 </script>
 <?php
 $content = ob_get_clean();
+if (!empty($publico)) {
+    // Acesso por link (sem login): só a calculadora, sem menu nem outras telas.
+    require __DIR__ . '/../../layouts/calculadora-publica.php';
+    return;
+}
 require __DIR__ . '/../../layouts/app.php';

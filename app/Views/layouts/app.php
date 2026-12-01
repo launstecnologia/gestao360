@@ -91,6 +91,11 @@ $navCls = static function (bool $active) use ($navBase, $navActive): string {
                         Simulação
                     </a>
 
+                    <a href="/admin/calculadora/registros" class="<?= $navCls($currentPage === 'admin-calculadora') ?>">
+                        <i class="fas fa-link mr-3 w-5 text-center"></i>
+                        Calculadora (links)
+                    </a>
+
                     <a href="/admin/calculadora" class="<?= $navCls($currentPage === 'admin-calculadora') ?>">
                         <i class="fas fa-percent mr-3 w-5 text-center"></i>
                         Calculadora
