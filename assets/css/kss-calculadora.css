@@ -611,6 +611,31 @@
     #kss-calculadora .kss-benefit-logo { max-width: 155px; max-height: 58px; }
     #kss-calculadora .kss-compare th,
     #kss-calculadora .kss-compare td { padding: 10px 6px; }
+
+    /* Celular: texto menor no conjunto e campos de 16px (evita o zoom automático do iPhone ao tocar). */
+    #kss-calculadora { font-size: 14px; }
+    #kss-calculadora input,
+    #kss-calculadora select,
+    #kss-calculadora textarea { font-size: 16px; max-width: 100%; }
+    #kss-calculadora .kss-hero-actions { display: flex; flex-direction: column; gap: 8px; }
+    #kss-calculadora .kss-hero-actions button { width: 100%; }
+    #kss-calculadora .kss-calc-steps { gap: 5px; }
+    #kss-calculadora .kss-calc-steps button { font-size: 11px; }
+    #kss-calculadora .kss-calc-step { padding: 16px 12px; }
+    #kss-calculadora .kss-drop-body { padding: 10px; }
+    #kss-calculadora .kss-footer > * { flex: 1 1 100%; }
+    #kss-calculadora .kss-compare-scroll,
+    #kss-calculadora .kss-tabela-scroll { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+    #kss-calculadora table.kss-compare { min-width: 620px; }
+    #kss-calculadora .kss-solutions { min-width: 760px; }
+}
+
+@media (max-width: 420px) {
+    #kss-calculadora .kss-hero { padding: 14px 14px 14px 14px; }
+    #kss-calculadora .kss-hero-logo { width: 120px; }
+    #kss-calculadora .kss-hero h1 { font-size: 22px; }
+    #kss-calculadora .kss-mascot { display: none; }
+    #kss-calculadora .kss-calc-steps button { min-height: 52px; }
 }
 
 @media print {
