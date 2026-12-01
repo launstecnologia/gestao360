@@ -12,11 +12,17 @@ $urlDoLink = static function (string $token) use ($baseUrl): string {
     return $baseUrl . '/calculadora/publica?token=' . $token;
 };
 
+// Todos os campos que a calculadora grava (mesmas chaves do HIST_MAP da tela).
 $campos = [
     'agency' => 'Imobiliária', 'responsible' => 'Responsável', 'phone' => 'Telefone', 'email' => 'E-mail',
-    'units' => 'Unidades', 'rent' => 'Aluguel', 'sale' => 'Venda', 'invoice' => 'Fatura',
-    'currentRate' => 'Taxa atual', 'rate' => 'Taxa proposta', 'wages' => 'Salários', 'minimum' => 'Mínimo',
+    'units' => 'Unidades', 'mixApto' => 'Mix apartamentos', 'mixCasa' => 'Mix casas',
+    'mixComercio' => 'Mix comércio', 'mixEscritorio' => 'Mix escritório',
+    'rent' => 'Aluguel', 'sale' => 'Venda', 'invoice' => 'Fatura', 'currentRate' => 'Taxa atual',
+    'basis' => 'Base', 'rate' => 'Taxa proposta', 'wages' => 'Salários', 'minimum' => 'Mínimo',
 ];
+
+// Colunas resumidas da tabela (o resto aparece no modal).
+$colunasResumo = ['responsible' => 'Responsável', 'rent' => 'Aluguel', 'invoice' => 'Fatura', 'rate' => 'Taxa proposta'];
 
 ob_start();
 ?>
@@ -102,42 +108,98 @@ ob_start();
     <?php if ($linkSel >= 0): ?>
         <section class="rounded-lg bg-white border border-stone-200 shadow-sm p-5 space-y-4">
             <div>
-                <h2 class="text-base font-semibold text-stone-900">Simulações recebidas</h2>
-                <p class="text-sm text-stone-500">Atualizado a cada vez que a imobiliária salva ou gera o PDF. Clique em "Ver campos" para os dados completos.</p>
+                <h2 class="text-base font-semibold text-stone-900">Registros de simulação</h2>
+                <p class="text-sm text-stone-500">Atualizado a cada vez que a imobiliária salva ou gera o PDF. Clique em "Ver tudo" para abrir todos os campos.</p>
             </div>
 
             <?php if ($registros === []): ?>
                 <p class="text-sm text-stone-500">Nenhuma simulação recebida por este link ainda.</p>
             <?php else: ?>
-                <div class="space-y-3">
-                    <?php foreach ($registros as $r): ?>
-                        <?php
-                        $payload = json_decode((string) $r['payload'], true);
-                        $fields = is_array($payload['fields'] ?? null) ? $payload['fields'] : [];
-                        ?>
-                        <details class="rounded-xl border border-stone-200 bg-stone-50/60 p-4">
-                            <summary class="cursor-pointer flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-                                <span class="font-semibold text-stone-900"><?= e((string) ($r['imobiliaria'] ?? 'Sem nome')) ?></span>
-                                <span class="text-stone-600">Atualizado: <?= e(date('d/m/Y H:i', strtotime((string) $r['atualizado_em']))) ?></span>
-                                <span class="text-stone-500">IP: <?= e((string) ($r['ip'] ?? '—')) ?></span>
-                            </summary>
-                            <dl class="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2 text-sm">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full text-sm">
+                        <thead class="bg-stone-50 text-stone-600 uppercase tracking-[0.08em] text-xs">
+                            <tr>
+                                <th class="text-left px-4 py-3">Atualizado</th>
+                                <th class="text-left px-4 py-3">Imobiliária</th>
+                                <?php foreach ($colunasResumo as $rotulo): ?>
+                                    <th class="text-left px-4 py-3"><?= e($rotulo) ?></th>
+                                <?php endforeach; ?>
+                                <th class="text-left px-4 py-3">IP</th>
+                                <th class="text-right px-4 py-3">Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-stone-100">
+                            <?php foreach ($registros as $r): ?>
+                                <?php
+                                $payload = json_decode((string) $r['payload'], true);
+                                $fields = is_array($payload['fields'] ?? null) ? $payload['fields'] : [];
+                                $dialogId = 'reg-' . (int) $r['id'];
+                                ?>
+                                <tr class="hover:bg-stone-50">
+                                    <td class="px-4 py-3 whitespace-nowrap text-stone-700"><?= e(date('d/m/Y H:i', strtotime((string) $r['atualizado_em']))) ?></td>
+                                    <td class="px-4 py-3 font-semibold text-stone-900"><?= e((string) ($r['imobiliaria'] ?? 'Sem nome')) ?></td>
+                                    <?php foreach ($colunasResumo as $chave => $rotulo): ?>
+                                        <td class="px-4 py-3 text-stone-700"><?= e((string) ($fields[$chave] ?? '—')) ?></td>
+                                    <?php endforeach; ?>
+                                    <td class="px-4 py-3 text-stone-500"><?= e((string) ($r['ip'] ?? '—')) ?></td>
+                                    <td class="px-4 py-3 text-right whitespace-nowrap">
+                                        <button type="button" onclick="document.getElementById('<?= e($dialogId) ?>').showModal()" class="font-semibold text-lime-700 hover:underline">Ver tudo</button>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+
+                <?php foreach ($registros as $r): ?>
+                    <?php
+                    $payload = json_decode((string) $r['payload'], true);
+                    $fields = is_array($payload['fields'] ?? null) ? $payload['fields'] : [];
+                    $dialogId = 'reg-' . (int) $r['id'];
+                    $conhecidos = array_flip(array_keys($campos));
+                    ?>
+                    <dialog id="<?= e($dialogId) ?>" class="w-[min(44rem,94vw)] max-h-[90vh] rounded-2xl p-0 shadow-xl backdrop:bg-stone-900/40">
+                        <div class="flex items-start justify-between gap-4 border-b border-stone-200 px-6 py-4">
+                            <div>
+                                <h3 class="text-lg font-semibold text-stone-900"><?= e((string) ($r['imobiliaria'] ?? 'Sem nome')) ?></h3>
+                                <p class="text-xs text-stone-500">
+                                    Criado em <?= e(date('d/m/Y H:i', strtotime((string) $r['criado_em']))) ?> ·
+                                    Atualizado em <?= e(date('d/m/Y H:i', strtotime((string) $r['atualizado_em']))) ?> ·
+                                    IP <?= e((string) ($r['ip'] ?? '—')) ?>
+                                </p>
+                            </div>
+                            <button type="button" onclick="this.closest('dialog').close()" class="rounded-lg px-2 py-1 text-stone-500 hover:bg-stone-100" aria-label="Fechar">
+                                <i class="fas fa-xmark"></i>
+                            </button>
+                        </div>
+
+                        <div class="overflow-y-auto px-6 py-4" style="max-height: calc(90vh - 90px)">
+                            <dl class="grid gap-x-6 gap-y-0 sm:grid-cols-2 text-sm">
                                 <?php foreach ($campos as $chave => $rotulo): ?>
                                     <?php if (isset($fields[$chave]) && (string) $fields[$chave] !== ''): ?>
-                                        <div class="flex justify-between gap-3 border-b border-stone-100 py-1">
+                                        <div class="flex justify-between gap-3 border-b border-stone-100 py-2">
                                             <dt class="text-stone-500"><?= e($rotulo) ?></dt>
-                                            <dd class="font-medium text-stone-800 text-right"><?= e((string) $fields[$chave]) ?></dd>
+                                            <dd class="font-medium text-stone-800 text-right break-all"><?= e((string) $fields[$chave]) ?></dd>
+                                        </div>
+                                    <?php endif; ?>
+                                <?php endforeach; ?>
+                                <?php foreach ($fields as $chave => $valor): ?>
+                                    <?php if (!isset($conhecidos[$chave]) && (string) $valor !== ''): ?>
+                                        <div class="flex justify-between gap-3 border-b border-stone-100 py-2">
+                                            <dt class="text-stone-500"><?= e((string) $chave) ?></dt>
+                                            <dd class="font-medium text-stone-800 text-right break-all"><?= e(is_scalar($valor) ? (string) $valor : json_encode($valor, JSON_UNESCAPED_UNICODE)) ?></dd>
                                         </div>
                                     <?php endif; ?>
                                 <?php endforeach; ?>
                             </dl>
-                            <details class="mt-3">
-                                <summary class="cursor-pointer text-xs font-semibold text-stone-600">Ver todos os campos (JSON)</summary>
-                                <pre class="mt-2 max-h-96 overflow-auto rounded-lg bg-white p-3 text-xs text-stone-700 border border-stone-200"><?= e((string) json_encode($fields, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)) ?></pre>
+
+                            <details class="mt-4">
+                                <summary class="cursor-pointer text-xs font-semibold text-stone-600">Ver JSON completo</summary>
+                                <pre class="mt-2 max-h-72 overflow-auto rounded-lg bg-stone-50 p-3 text-xs text-stone-700 border border-stone-200"><?= e((string) json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)) ?></pre>
                             </details>
-                        </details>
-                    <?php endforeach; ?>
-                </div>
+                        </div>
+                    </dialog>
+                <?php endforeach; ?>
             <?php endif; ?>
         </section>
     <?php endif; ?>
