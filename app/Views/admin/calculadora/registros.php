@@ -15,8 +15,8 @@ $urlDoLink = static function (string $token) use ($baseUrl): string {
 // Todos os campos que a calculadora grava (mesmas chaves do HIST_MAP da tela).
 $campos = [
     'agency' => 'Imobiliária', 'responsible' => 'Responsável', 'phone' => 'Telefone', 'email' => 'E-mail',
-    'units' => 'Unidades', 'mixApto' => 'Mix apartamentos', 'mixCasa' => 'Mix casas',
-    'mixComercio' => 'Mix comércio', 'mixEscritorio' => 'Mix escritório',
+    'units' => 'Unidades', 'mixApto' => 'Apartamentos (%)', 'mixCasa' => 'Casas (%)',
+    'mixComercio' => 'Comércio (%)', 'mixEscritorio' => 'Escritórios / consultórios (%)',
     'rent' => 'Aluguel', 'sale' => 'Venda', 'invoice' => 'Fatura', 'currentRate' => 'Taxa atual',
     'basis' => 'Base', 'rate' => 'Taxa proposta', 'wages' => 'Salários', 'minimum' => 'Mínimo',
 ];

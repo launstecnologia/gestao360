@@ -68,6 +68,13 @@ $navCls = static function (bool $active) use ($navBase, $navActive): string {
                     <h3 class="px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Prioridade</h3>
                 </div>
 
+                <?php if ($isAdmin): ?>
+                    <a href="/dashboard/bi" class="<?= $navCls($currentPage === 'relatorios') ?>">
+                        <i class="fas fa-chart-pie mr-3 w-5 text-center"></i>
+                        B.I.
+                    </a>
+                <?php endif; ?>
+
                 <a href="/sso/start?target=certificado" class="<?= $navCls(false) ?>">
                     <i class="fas fa-file-shield mr-3 w-5 text-center"></i>
                     <span class="flex-1">Certificados</span>

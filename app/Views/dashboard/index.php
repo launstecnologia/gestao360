@@ -9,7 +9,19 @@ ob_start();
 </div>
 
 <p class="mb-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Acesso prioritário</p>
-<div class="grid gap-5 lg:grid-cols-2">
+<div class="grid gap-5 <?= !empty($user['is_admin']) ? 'lg:grid-cols-3' : 'lg:grid-cols-2' ?>">
+    <?php if (!empty($user['is_admin'])): ?>
+    <a href="/dashboard/bi" class="group relative overflow-hidden rounded-2xl border border-blue-100 bg-white p-5 sm:p-7 shadow-md hover:shadow-lg transition">
+        <span class="absolute left-0 top-0 h-full w-1.5 bg-blue-600"></span>
+        <div class="flex items-start justify-between gap-3">
+            <img src="/assets/img/kss-indicadores.png?v=20261015" alt="KSS Indicadores" class="h-10 sm:h-12 w-auto max-w-[70%] sm:max-w-[240px] object-contain">
+            <i class="fas fa-arrow-right text-blue-200 group-hover:text-blue-600 group-hover:translate-x-1 transition"></i>
+        </div>
+        <h4 class="mt-4 sm:mt-5 text-xl sm:text-2xl font-semibold text-gray-900">KSS Indicadores</h4>
+        <p class="mt-2 text-sm text-gray-500">B.I. da carteira, proteção e valor entregue pela KSS.</p>
+    </a>
+    <?php endif; ?>
+
     <a href="/sso/start?target=certificado" class="group relative overflow-hidden rounded-2xl border border-emerald-100 bg-white p-5 sm:p-7 shadow-md hover:shadow-lg transition">
         <span class="absolute left-0 top-0 h-full w-1.5 bg-emerald-500"></span>
         <div class="flex items-start justify-between gap-3">
